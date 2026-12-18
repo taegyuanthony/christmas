@@ -1,0 +1,523 @@
+X
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크리스마스 데이트 신청</title>
+<meta name="claude:search" content="크리스마스에 나랑 데이트할래? 라고 묻는 데이트 신청 페이지. No를 누를수록 No 버튼이 작아지다 사라지고, Yes를 누르면 만날 시간과 하고 싶은 말을 골라 카카오톡으로 보내고 선물 카드 세 장을 하나씩 긁어 열어봅니다. 눈 내리는 밤, 불빛이 반짝이는 크리스마스 트리와 금박 스크래치 카드, 손편지가 있는 고백 카드 스타일.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky1:#050b1d;--sky2:#13254a;--ink:#fff8ef;--soft:#c9d6ec;--red:#d7262e;--gold:#f4c95d;--glass:rgba(14,24,48,.55)}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 80% at 50% 0%,#1d3566 0%,var(--sky2) 35%,var(--sky1) 100%) fixed}
+h1,h2{font-family:"Jua",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font-family:"Jua",sans-serif;cursor:pointer;border:0;min-height:44px;color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bokeh,#snow,#ground{position:fixed;inset:0;pointer-events:none;z-index:0}
+#bokeh i{position:absolute;border-radius:50%;filter:blur(10px);opacity:.35;animation:drift ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(var(--x),var(--y));opacity:.55}}
+#ground{top:auto;height:22vh}
+#ground svg{width:100%;height:100%;display:block}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:28px 16px 18vh}
+.scene{width:min(620px,100%);display:grid;justify-items:center;text-align:center;gap:14px;animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.14);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);padding:28px 22px}
+</style>
+<div id="bokeh" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="ground" aria-hidden="true">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#9fb3d6"/></linearGradient>
+      <linearGradient id="gs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7d6f0"/><stop offset="1" stop-color="#6c84b0"/></linearGradient>
+    </defs>
+    <path d="M0 90 C180 40 330 110 520 70 S880 30 1200 80 V200 H0Z" fill="url(#gs2)" opacity=".8"/>
+    <path d="M0 130 C220 90 420 150 640 115 S1000 95 1200 125 V200 H0Z" fill="url(#gs)"/>
+  </svg>
+</div>
+
+<main>
+<!-- 1. 질문 -->
+<style>
+.tree{width:min(320px,72vw);max-height:44vh;height:auto;overflow:visible;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.tw{animation:tw var(--d,1.8s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes tw{50%{opacity:.35}}
+.starg{transform-origin:150px 26px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#ask h1{font-size:clamp(34px,8.5vw,54px);text-shadow:0 0 24px rgba(255,214,120,.35),0 3px 0 rgba(0,0,0,.35)}
+#hint{margin:0;min-height:1.7em;color:var(--soft);font-size:18px;transition:color .3s,font-size .3s}
+#hint.mad{color:var(--gold);font-family:"Jua",sans-serif;font-size:clamp(22px,6vw,30px);animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;min-height:130px}
+#yes{border-radius:999px;font-size:22px;padding:12px 36px;background:linear-gradient(180deg,#f0464d,#b5121b);box-shadow:0 8px 0 #7d0b12,0 14px 30px rgba(215,38,46,.45),inset 0 2px 0 rgba(255,255,255,.35);transition:font-size .35s,padding .35s,transform .15s}
+#yes:active{transform:translateY(4px);box-shadow:0 4px 0 #7d0b12}
+#yes.beg{animation:beg 1s ease-in-out infinite}
+@keyframes beg{50%{transform:scale(1.06)}}
+#no{border-radius:999px;font-size:22px;padding:12px 36px;background:linear-gradient(180deg,#6b7a93,#3e4a60);box-shadow:0 6px 0 #262f3f,inset 0 2px 0 rgba(255,255,255,.2);transition:font-size .35s,padding .35s,opacity .3s}
+</style>
+<section class="scene" id="ask">
+  <svg class="tree" id="tree" viewBox="0 0 300 400" role="img" aria-label="불빛이 반짝이는 크리스마스 트리"></svg>
+  <h1>크리스마스에<br>나랑 데이트할래?</h1>
+  <p id="hint">&nbsp;</p>
+  <div class="btns">
+    <button id="yes" type="button">Yes</button>
+    <button id="no" type="button">No</button>
+  </div>
+</section>
+
+<!-- 2. 시간 정하기 -->
+<style>
+#when h2{font-size:clamp(30px,7vw,42px)}
+#when .date{margin:0;color:var(--gold);font-family:"Jua";font-size:20px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0}
+.chips button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 16px;font-size:18px}
+.chips button[aria-pressed=true]{background:linear-gradient(180deg,#f0464d,#b5121b);border-color:transparent;box-shadow:0 6px 18px rgba(215,38,46,.45)}
+.own{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--soft);font-size:16px}
+input,textarea{font:16px/1.5 "Gowun Dodum",sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px}
+input[type=time]{min-height:44px;color-scheme:dark}
+textarea{width:100%;resize:vertical;min-height:78px}
+.big{border-radius:999px;font-size:21px;padding:14px 30px;background:linear-gradient(180deg,#f0464d,#b5121b);box-shadow:0 7px 0 #7d0b12,0 14px 30px rgba(215,38,46,.4)}
+.big:disabled{opacity:.4;cursor:not-allowed}
+.gold{background:linear-gradient(180deg,#ffe08a,#c9922e);color:#3a2400;box-shadow:0 7px 0 #8a5d14,0 14px 30px rgba(244,201,93,.35)}
+#sent{width:100%;display:grid;gap:12px;justify-items:center}
+#sent p{margin:0}
+.msg{width:100%;text-align:left;white-space:pre-wrap;background:#fff8ec;color:#3b2a1a;border-radius:14px;padding:14px 16px;font-size:16px;user-select:all;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.ok{color:var(--gold);font-family:"Jua";font-size:20px}
+</style>
+<section class="scene glass" id="when" hidden>
+  <h2>좋아!! 그럼 언제 만날까?</h2>
+  <p class="date">12월 25일 크리스마스</p>
+  <div class="chips" id="chips"></div>
+  <label class="own">직접 정하기 <input type="time" id="own" step="600"></label>
+  <textarea id="note" maxlength="200" placeholder="하고 싶은 말이나 가고 싶은 곳 (선택)"></textarea>
+  <button class="big" id="send" type="button" disabled>시간 골라줘!</button>
+  <div id="sent" hidden>
+    <p class="ok" id="okmsg"></p>
+    <div class="msg" id="msg"></div>
+    <button class="hc" id="rekakao" type="button">카톡 다시 열기 💬</button>
+    <button class="big gold" id="togift" type="button">선물 열어보기 🎁</button>
+  </div>
+</section>
+
+<!-- 3. 선물 -->
+<style>
+#gifts{width:min(1000px,100%)}
+#gifts h2{font-size:clamp(30px,7vw,44px);text-shadow:0 0 24px rgba(255,214,120,.3)}
+#gifts>p{margin:0;color:var(--soft)}
+.cards{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:8px}
+.gift{position:relative;height:300px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#fffaf0,#f3e3c6);color:#3b2412;box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center}
+.gift .in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:22px}
+.gift .tag{position:absolute;top:12px;left:14px;font-family:"Jua";font-size:15px;color:#a5161d;letter-spacing:.02em}
+.gift .ico{font-size:54px;line-height:1}
+.gift h3{margin:0;font-family:"Jua";font-weight:400;font-size:26px;line-height:1.2;color:#a5161d}
+.gift p{margin:0;font-size:16px}
+.gift canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.gift canvas.off{opacity:0;pointer-events:none}
+.lock{position:absolute;inset:0;display:grid;place-content:center;gap:6px;background:rgba(10,16,32,.72);color:#fff;font-family:"Jua";font-size:19px;backdrop-filter:blur(3px)}
+.lock b{font-size:40px;font-weight:400}
+.pick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pick button{border-radius:999px;padding:8px 18px;font-size:17px;background:#a5161d;box-shadow:0 4px 0 #6d0c11}
+.pick button.alt{background:#7b6a58;box-shadow:0 4px 0 #4f4337}
+.hand{font-family:"Jua";color:#a5161d;font-size:18px}
+.gift .open{border-radius:999px;padding:10px 22px;font-size:18px;background:linear-gradient(180deg,#f0464d,#b5121b);box-shadow:0 5px 0 #7d0b12}
+.hc{border-radius:999px;padding:6px 16px;font-size:15px;background:#7b6a58;min-height:40px}
+.restart{background:none;color:var(--soft);font-family:"Gowun Dodum";font-size:15px;text-decoration:underline;margin-top:8px}
+</style>
+<section class="scene" id="gifts" hidden>
+  <h2>태규가 준비한 선물 3개</h2>
+  <p>하나씩 손가락으로 긁어봐</p>
+  <div class="cards">
+    <article class="gift" data-i="0">
+      <div class="in"><span class="tag">선물 1</span>
+        <div class="ico">🎟️</div><h3>소원권</h3><p>네가 해달라는 거<br>다 해줄게!</p>
+      </div>
+    </article>
+    <article class="gift" data-i="1">
+      <div class="in"><span class="tag">선물 2</span>
+        <div class="ico">🤝</div><h3>손잡기 <small>(선택)</small></h3><p>원하면 잡고, 아니면 안 잡아도 돼</p>
+        <div class="pick" id="pick"><button type="button" data-h="yes">잡을래</button><button type="button" class="alt" data-h="no">아직은 괜찮아</button></div>
+        <p class="hand" id="handmsg" hidden></p>
+        <button class="hc" id="handcopy" type="button" hidden>태규한테 카톡으로 알려주기 📋</button>
+      </div>
+    </article>
+    <article class="gift" data-i="2">
+      <div class="in"><span class="tag">선물 3</span>
+        <div class="ico">💯</div><h3>우리 크리스마스 때<br>100일이야!</h3>
+        <button class="open" id="openletter" type="button">편지 읽기 ✉️</button>
+      </div>
+    </article>
+  </div>
+  <button class="restart" id="restart" type="button">처음부터 다시 보기</button>
+</section>
+</main>
+
+<!-- 편지 -->
+<style>
+#letter{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(3,7,18,.7);backdrop-filter:blur(6px)}
+.paper{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;padding:38px 30px 30px;border-radius:6px;color:#3a2a1c;font:19px/34px "Gowun Batang",serif;background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(160,120,80,.22) 33px 34px),linear-gradient(180deg,#fffaf0,#f6ead2);background-position:0 30px,0 0;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:unfold .6s cubic-bezier(.2,.8,.2,1);transform-origin:top}
+@keyframes unfold{from{transform:rotateX(70deg) translateY(-20px);opacity:0}}
+.paper::before{content:"";position:absolute;left:24px;top:0;bottom:0;border-left:2px solid rgba(215,38,46,.25)}
+.paper p{margin:0 0 0 14px}
+.paper .sign{text-align:right;font-weight:700;margin-top:16px}
+.paper .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.06);color:#3a2a1c;font-size:22px}
+</style>
+<div id="letter" hidden role="dialog" aria-modal="true" aria-label="태규의 편지">
+  <div class="paper">
+    <button class="x" id="closeletter" type="button" aria-label="닫기">✕</button>
+    <p>우리 크리스마스때 100일이야!</p>
+    <p>그동안 연락 못한적도있고</p>
+    <p>좋은 시간을 보낸적도 많지!</p>
+    <p>솔직히 너가 손잡는거 싫어할수도 있지만</p>
+    <p>원하면 하고싶어서..</p>
+    <p>이 편지 ai아니고 나 이태규가 직접쓴거니까</p>
+    <p>막 오해?하지말구 기쁘게봐조 ㅎㅎ</p>
+    <p>그럼 사랑해 데이트 하자!!</p>
+    <p class="sign">— 태규가 ♥</p>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- 상태 ---------- */
+let s = { scene: "ask", n: 0, time: "", note: "", sent: false, rev: [false, false, false], hand: "", letter: false };
+const h = window.claude?.hot;
+
+/* ---------- 배경 보케 ---------- */
+const cols = ["#ffcf6b", "#ff6b6b", "#7dffb0", "#ffe9b0", "#8fb8ff"];
+$("bokeh").innerHTML = Array.from({ length: 16 }, (_, i) => {
+  const sz = rnd(40, 140);
+  return `<i style="left:${rnd(0, 100)}%;top:${rnd(0, 75)}%;width:${sz}px;height:${sz}px;background:radial-gradient(circle,${cols[i % 5]} 0%,transparent 70%);--x:${rnd(-40, 40)}px;--y:${rnd(-30, 30)}px;animation-duration:${rnd(6, 14)}s"></i>`;
+}).join("");
+
+/* ---------- 트리 ---------- */
+(function tree() {
+  const cx = 150, tiers = 6;
+  let defs = `<defs>
+    <linearGradient id="leaf" x1="0" x2="1"><stop offset="0" stop-color="#06261a"/><stop offset=".35" stop-color="#1a5e37"/><stop offset=".55" stop-color="#2a7a47"/><stop offset="1" stop-color="#051f15"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#3a2212"/><stop offset=".5" stop-color="#6e4526"/><stop offset="1" stop-color="#2a170b"/></linearGradient>
+    <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#f4c34a"/><stop offset="1" stop-color="#a8721a"/></linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="halo" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>`;
+  const balls = [["r", "#ff5a5f", "#9a0d14"], ["g", "#ffe27a", "#9a6a10"], ["b", "#b8d4ff", "#2c4f8f"], ["s", "#f2f2f2", "#7d8796"]];
+  balls.forEach(([k, c, d]) => defs += `<radialGradient id="o${k}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></radialGradient>`);
+  defs += `</defs>`;
+  let body = `<ellipse cx="150" cy="392" rx="120" ry="8" fill="#000" opacity=".35"/>
+    <rect x="136" y="345" width="28" height="42" rx="3" fill="url(#trunk)"/>`;
+  let snow = "", lights = "", orn = "";
+  const lc = ["#ffd36b", "#ff5c5c", "#7dffa8", "#fff1c9", "#7fb4ff"];
+  for (let i = tiers - 1; i >= 0; i--) {
+    const yt = 34 + i * 44, yb = yt + 92, w = 32 + i * 21, k = 8 + i;
+    let d = `M${cx} ${yt} Q${cx - w * .35} ${yt + 46} ${cx - w} ${yb}`;
+    for (let j = 1; j <= k; j++) {
+      const x = cx - w + j * (2 * w / k);
+      d += ` L${x - w / k} ${yb - 11 - (j % 2) * 3} L${x} ${yb + (j % 3 === 0 ? 3 : 0)}`;
+      snow += `<ellipse cx="${(x - w / k * .5).toFixed(1)}" cy="${yb - 6}" rx="${(w / k * .55).toFixed(1)}" ry="3" fill="#f4f8ff" opacity="${rnd(.55, .95).toFixed(2)}"/>`;
+    }
+    d += ` Q${cx + w * .35} ${yt + 46} ${cx} ${yt}Z`;
+    body += `<path d="${d}" fill="url(#leaf)"/><path d="${d}" fill="url(#shade)"/>`;
+    // 잔가지 질감
+    for (let t = 0; t < 10 + i * 3; t++) {
+      const yy = rnd(yt + 25, yb - 12), half = (yy - yt) / (yb - yt) * w * .85, xx = rnd(cx - half, cx + half);
+      body += `<path d="M${xx.toFixed(1)} ${yy.toFixed(1)} l${rnd(-9, -4).toFixed(1)} ${rnd(5, 9).toFixed(1)} M${xx.toFixed(1)} ${yy.toFixed(1)} l${rnd(4, 9).toFixed(1)} ${rnd(5, 9).toFixed(1)}" stroke="${Math.random() > .5 ? "#2f8a50" : "#0b3320"}" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>`;
+    }
+    // 전구 줄
+    const y0 = yt + (yb - yt) * .45, y1 = yb - 8, x0 = cx - w * .62, x1 = cx + w * .9, nb = 5 + i;
+    lights += `<path d="M${x0} ${y0} Q${cx} ${(y0 + y1) / 2 + 14} ${x1} ${y1}" stroke="#1d140c" stroke-width="1" fill="none" opacity=".7"/>`;
+    for (let b = 0; b <= nb; b++) {
+      const t = b / nb, x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * ((y0 + y1) / 2 + 14) + t * t * y1;
+      lights += `<circle class="tw" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${lc[(b + i) % 5]}" filter="url(#glow)" style="--d:${rnd(1.2, 2.6).toFixed(2)}s;--dl:-${rnd(0, 2).toFixed(2)}s"/>`;
+    }
+    // 오너먼트
+    for (let o = 0; o < 1 + (i > 1 ? 2 : 1); o++) {
+      const yy = rnd(yt + 40, yb - 16), half = (yy - yt) / (yb - yt) * w * .7, xx = rnd(cx - half, cx + half), r = rnd(5, 8.5), kk = balls[(o + i) % 4][0];
+      orn += `<line x1="${xx.toFixed(1)}" y1="${(yy - r - 4).toFixed(1)}" x2="${xx.toFixed(1)}" y2="${(yy - r).toFixed(1)}" stroke="#d9b45a" stroke-width="1"/><rect x="${(xx - 2).toFixed(1)}" y="${(yy - r - 2).toFixed(1)}" width="4" height="3" fill="#c9a24a"/><circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#o${kk})"/>`;
+    }
+  }
+  const star = `<g class="starg"><circle cx="150" cy="26" r="22" fill="#ffd56b" opacity=".55" filter="url(#halo)"/>
+    <polygon points="150,4 156.5,19 172,19.5 160,29.5 164.5,45 150,36 135.5,45 140,29.5 128,19.5 143.5,19" fill="url(#goldg)" stroke="#fff3c4" stroke-width=".8"/></g>`;
+  const gifts = `<g><rect x="58" y="356" width="46" height="34" rx="3" fill="#b5121b"/><rect x="58" y="356" width="46" height="34" rx="3" fill="url(#shade)"/><rect x="77" y="356" width="8" height="34" fill="#f4c34a"/><path d="M81 356c-10-12-22-4-12 0m12 0c10-12 22-4 12 0" stroke="#f4c34a" stroke-width="3" fill="none"/></g>
+    <g><rect x="196" y="364" width="42" height="26" rx="3" fill="#2c4f8f"/><rect x="214" y="364" width="7" height="26" fill="#eef4ff"/><rect x="196" y="374" width="42" height="6" fill="#eef4ff"/></g>
+    <g><rect x="166" y="372" width="28" height="18" rx="2" fill="#1f6b3c"/><rect x="177" y="372" width="6" height="18" fill="#ff5a5f"/></g>`;
+  $("tree").innerHTML = defs + body + snow + lights + orn + gifts + star;
+})();
+
+/* ---------- 눈 ---------- */
+(function snowfall() {
+  const c = $("snow"), x = c.getContext("2d");
+  let W, H, dpr, flakes = [];
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = reduce ? 40 : Math.round(Math.min(220, W * H / 7000));
+    flakes = Array.from({ length: n }, () => mk(true));
+  }
+  function mk(any) {
+    const z = Math.random() ** 1.6; // 0 = 멀리, 1 = 가까이
+    return { x: rnd(0, W), y: any ? rnd(0, H) : -10, z, r: .6 + z * 3.6, v: .3 + z * 1.6, a: rnd(0, 6.28), s: rnd(.004, .02) };
+  }
+  let t = 0;
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    t += 1;
+    for (const f of flakes) {
+      f.y += f.v; f.a += f.s; f.x += Math.sin(f.a) * (.3 + f.z * .8) + .15;
+      if (f.y > H + 10 || f.x > W + 10) Object.assign(f, mk(false), { x: rnd(-20, W) });
+      const g = x.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * (f.z > .7 ? 2.2 : 1.4));
+      g.addColorStop(0, `rgba(255,255,255,${.35 + f.z * .6})`);
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = g;
+      x.beginPath(); x.arc(f.x, f.y, f.r * (f.z > .7 ? 2.2 : 1.4), 0, 6.283); x.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", size);
+  size(); draw();
+})();
+
+/* ---------- 폭죽 ---------- */
+function burst(cx, cy) {
+  if (reduce) return;
+  const colors = ["#ff4d55", "#ffd36b", "#ffffff", "#7dffa8", "#8fb8ff"];
+  for (let i = 0; i < 46; i++) {
+    const el = document.createElement("span");
+    el.textContent = ["♥", "✦", "❄", "●"][i % 4];
+    const a = Math.random() * 6.283, d = rnd(100, 300);
+    el.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;font-size:${rnd(12, 28)}px;color:${colors[i % 5]};pointer-events:none;z-index:20;text-shadow:0 0 8px currentColor;transition:transform 1.2s cubic-bezier(.15,.7,.3,1),opacity 1.2s`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.style.transform = `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 60}px) rotate(${rnd(-360, 360)}deg)`;
+      el.style.opacity = "0";
+    }));
+    setTimeout(() => el.remove(), 1300);
+  }
+}
+const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+/* ---------- 1. 질문 ---------- */
+const MAX = 5;
+const msgs = ["정말...? 🥺", "다시 한 번 생각해봐", "진짜 진짜로?", "마지막 기회야!", "흥 실망이야… 이거 눌러 👇"];
+const noLabels = ["No", "아니...", "음...", "글쎄", "진짜?"];
+const yes = $("yes"), no = $("no"), hint = $("hint");
+
+function renderAsk() {
+  const n = s.n;
+  no.hidden = n >= MAX;
+  no.textContent = noLabels[Math.min(n, 4)];
+  no.style.fontSize = Math.max(22 - n * 3.4, 9) + "px";
+  no.style.padding = `${Math.max(12 - n * 2, 4)}px ${Math.max(36 - n * 6, 10)}px`;
+  yes.style.fontSize = (22 + n * 6) + "px";
+  yes.style.padding = `${12 + n * 3}px ${36 + n * 8}px`;
+  yes.classList.toggle("beg", n >= MAX);
+  hint.textContent = n ? msgs[n - 1] : "\u00a0";
+  hint.classList.toggle("mad", n >= MAX);
+}
+no.addEventListener("click", () => {
+  if (s.n >= MAX) return;
+  s.n++;
+  renderAsk();
+});
+yes.addEventListener("click", () => {
+  burst(...center(yes));
+  setTimeout(() => go("when"), reduce ? 0 : 450);
+});
+
+/* ---------- 2. 시간 ---------- */
+const times = ["11:00", "12:00", "13:00", "14:00", "15:00", "17:00", "18:00", "19:00"];
+const fmt = v => {
+  if (!v) return "";
+  const [H, M] = v.split(":").map(Number);
+  const ap = H < 12 ? "오전" : "오후", hh = H % 12 || 12;
+  return `${ap} ${hh}시${M ? " " + M + "분" : ""}`;
+};
+$("chips").innerHTML = times.map(t => `<button type="button" data-t="${t}" aria-pressed="false">${fmt(t)}</button>`).join("");
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  s.time = b.dataset.t; $("own").value = ""; renderWhen();
+});
+$("own").addEventListener("input", e => { s.time = e.target.value; renderWhen(); });
+$("note").addEventListener("input", e => { s.note = e.target.value; });
+
+function message() {
+  return `태규야! 🎄 크리스마스 데이트 OK!\n12월 25일 ${fmt(s.time)}에 만나자 ☃️` + (s.note.trim() ? `\n\n💌 ${s.note.trim()}` : "");
+}
+function renderWhen() {
+  for (const b of $("chips").children) b.setAttribute("aria-pressed", b.dataset.t === s.time);
+  if (!times.includes(s.time) && s.time && $("own").value !== s.time) $("own").value = s.time;
+  if ($("note").value !== s.note) $("note").value = s.note;
+  const send = $("send");
+  send.disabled = !s.time;
+  send.textContent = s.time ? `${fmt(s.time)}로! 카톡으로 보내기 💌` : "시간 골라줘!";
+  $("sent").hidden = !s.sent;
+  if (s.sent) $("msg").textContent = message();
+}
+/* 카톡으로 보내기: 메시지를 복사하고 카카오톡을 연다 */
+function openKakao() {
+  if (/Android/i.test(navigator.userAgent)) location.href = "intent://launch#Intent;scheme=kakaotalk;package=com.kakao.talk;end";
+  else location.href = "kakaotalk://launch";
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { return false; }
+}
+
+$("send").addEventListener("click", async () => {
+  const send = $("send");
+  const copied = await copy(message());
+  s.sent = true; renderWhen();
+  $("okmsg").textContent = copied
+    ? "복사했어! 카톡에서 태규 채팅방에 붙여넣기 해줘 💬"
+    : "아래 글을 길게 눌러 복사해서 태규한테 카톡으로 보내줘 💬";
+  if (copied) setTimeout(openKakao, 250);
+  burst(...center(send));
+});
+$("togift").addEventListener("click", () => go("gifts"));
+$("rekakao").addEventListener("click", async () => { if (await copy(message())) openKakao(); });
+
+/* ---------- 3. 스크래치 선물 ---------- */
+const cards = [...document.querySelectorAll(".gift")];
+const scratch = cards.map((card, i) => {
+  const cv = document.createElement("canvas");
+  cv.setAttribute("aria-label", `선물 ${i + 1} 긁기`);
+  card.appendChild(cv);
+  const lock = document.createElement("div");
+  lock.className = "lock";
+  lock.innerHTML = `<b>🔒</b>선물 ${i}부터 긁어줘`;
+  card.appendChild(lock);
+  const g = cv.getContext("2d", { willReadFrequently: true });
+  let ready = false, down = false, last = null, moves = 0, scratched = false;
+
+  function paint() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = "source-over";
+    const w = r.width, hh = r.height;
+    const lg = g.createLinearGradient(0, 0, w, hh);
+    [["#9c6b1c", 0], ["#f8e39a", .22], ["#c8922f", .42], ["#fff1bd", .58], ["#b77f23", .78], ["#e9c86c", 1]].forEach(([c, o]) => lg.addColorStop(o, c));
+    g.fillStyle = lg; g.fillRect(0, 0, w, hh);
+    // 금박 결
+    for (let k = 0; k < w * hh / 18; k++) {
+      g.fillStyle = Math.random() > .5 ? `rgba(255,255,255,${rnd(.05, .25)})` : `rgba(80,45,0,${rnd(.04, .18)})`;
+      g.fillRect(rnd(0, w), rnd(0, hh), rnd(.6, 2), rnd(.6, 2));
+    }
+    // 눈송이 패턴
+    g.fillStyle = "rgba(255,255,255,.22)"; g.font = "16px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    for (let yy = 22; yy < hh; yy += 46) for (let xx = (yy / 46 % 2) * 26 + 18; xx < w; xx += 52) g.fillText("❄", xx, yy);
+    // 리본 띠
+    g.fillStyle = "rgba(170,20,28,.9)"; g.fillRect(0, hh / 2 - 26, w, 52);
+    g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(0, hh / 2 - 26, w, 3);
+    g.fillStyle = "#fff"; g.font = "26px Jua, sans-serif"; g.fillText(`선물 ${i + 1}`, w / 2, hh / 2 + 1);
+    g.fillStyle = "rgba(70,40,0,.75)"; g.font = "17px Jua, sans-serif"; g.fillText("여기를 긁어봐 ✨", w / 2, hh / 2 + 62);
+    ready = true;
+  }
+  function pt(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function line(a, b) {
+    g.globalCompositeOperation = "destination-out";
+    g.lineWidth = 38; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke();
+  }
+  function cleared() {
+    const d = g.getImageData(0, 0, cv.width, cv.height).data;
+    let c = 0, t = 0;
+    for (let p = 3; p < d.length; p += 64) { t++; if (d[p] < 40) c++; }
+    return c / t;
+  }
+  cv.addEventListener("pointerdown", e => {
+    if (!ready || locked()) return;
+    down = true; last = pt(e); scratched = true;
+    cv.setPointerCapture(e.pointerId); line(last, [last[0] + .1, last[1]]);
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!down) return;
+    const p = pt(e); line(last, p); last = p;
+    if (++moves % 12 === 0 && cleared() > .5) finish();
+  });
+  const up = () => { if (down) { down = false; if (cleared() > .5) finish(); } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  const locked = () => i > 0 && !s.rev[i - 1];
+  function finish() {
+    if (s.rev[i]) return;
+    down = false; s.rev[i] = true;
+    burst(...center(card));
+    renderGifts();
+  }
+  new ResizeObserver(() => { if (!s.rev[i] && !scratched) paint(); }).observe(cv);
+  return { cv, lock, locked, paint: () => { if (!ready) paint(); }, reset: () => { ready = false; scratched = false; down = false; } };
+});
+
+const handText = () => s.hand === "yes" ? "손잡기: 잡을래 🤝💕" : "손잡기: 아직은 괜찮아 :)";
+$("pick").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  s.hand = b.dataset.h; renderGifts();
+  if (s.hand === "yes") burst(...center(b));
+  const copied = await copy("태규야! " + handText());
+  const hc = $("handcopy");
+  hc.hidden = false;
+  hc.textContent = copied ? "복사했어! 카톡에 붙여넣기 해줘 · 카톡 다시 열기 💬" : "태규한테 카톡으로: " + handText();
+  if (copied) setTimeout(openKakao, 250);
+});
+$("handcopy").addEventListener("click", async () => {
+  if (await copy("태규야! " + handText())) openKakao();
+});
+$("openletter").addEventListener("click", () => { s.letter = true; renderLetter(); });
+$("closeletter").addEventListener("click", () => { s.letter = false; renderLetter(); });
+$("letter").addEventListener("click", e => { if (e.target.id === "letter") { s.letter = false; renderLetter(); } });
+addEventListener("keydown", e => { if (e.key === "Escape" && s.letter) { s.letter = false; renderLetter(); } });
+
+function renderGifts() {
+  scratch.forEach((sc, i) => {
+    sc.cv.classList.toggle("off", s.rev[i]);
+    sc.lock.hidden = !sc.locked() || s.rev[i];
+  });
+  $("pick").hidden = !!s.hand;
+  const hm = $("handmsg");
+  hm.hidden = !s.hand;
+  hm.textContent = s.hand === "yes" ? "그럼 크리스마스에 꼭 잡자 🤝💕" : s.hand === "no" ? "괜찮아! 천천히 해도 돼 :)" : "";
+}
+function renderLetter() {
+  $("letter").hidden = !s.letter;
+  if (s.letter) $("closeletter").focus();
+}
+$("restart").addEventListener("click", () => {
+  s = { scene: "ask", n: 0, time: "", note: "", sent: false, rev: [false, false, false], hand: "", letter: false };
+  scratch.forEach(sc => sc.reset());
+  $("handcopy").hidden = true;
+  go("ask");
+});
+
+/* ---------- 화면 전환 ---------- */
+function go(sc) { s.scene = sc; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); }
+function render() {
+  for (const id of ["ask", "when", "gifts"]) $(id).hidden = s.scene !== id;
+  renderAsk(); renderWhen(); renderGifts(); renderLetter();
+  if (s.scene === "gifts") document.fonts?.ready.then(() => scratch.forEach(sc => sc.paint()));
+}
+
+h?.snapshot(() => s);
+const start = d => {
+  if (d && d.scene) s = { ...s, ...d, rev: Array.isArray(d.rev) ? d.rev : s.rev };
+  render();
+};
+h?.ready ? h.ready(start) : start(h?.data ?? {});
+}
+</script>
+</body>
+</html>
